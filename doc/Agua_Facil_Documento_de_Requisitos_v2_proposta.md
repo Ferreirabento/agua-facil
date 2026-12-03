@@ -1,668 +1,388 @@
-# Água Fácil --- Documento de Requisitos do Sistema
+# Água Fácil — Documento de Requisitos do Sistema
 
-**Versão:** 2.0 --- proposta para revisão\
-**Data:** 01/12/2026\
-**Tipo de documento:** Especificação de Requisitos de Software\
-**Projeto:** Água Fácil
+**Versão:** 2.0 (Final — Linha de Base Aprovada)  
+**Data:** 03/12/2026  
+**Tipo de documento:** Especificação de Requisitos de Software  
+**Projeto:** Água Fácil  
+**Situação do documento:** Versão consolidada com as definições de escopo, regras de negócio, critérios de aceitação e atributos de qualidade acordados para a primeira versão do sistema.
 
-> **Situação deste documento:** proposta de reestruturação. Os valores
-> identificados com `[DEFINIR/VALIDAR]` são parâmetros sugeridos e
-> precisam de aprovação antes de serem considerados requisitos
-> acordados.
+---
 
-------------------------------------------------------------------------
+## 1. Apresentação e Escopo do Projeto
 
-## 1. Apresentação do projeto
+O Água Fácil é um sistema web de gerenciamento de vendas concebido para apoiar pequenos comerciantes que atuam na revenda de garrafões de água. A especificação a seguir concentra-se exclusivamente no comportamento observável do produto e nos atributos de qualidade esperados na operação diária, mantendo decisões de arquitetura, estrutura de dados e tecnologia isoladas para a etapa de desenho técnico.
 
-O Água Fácil é um sistema de gerenciamento de vendas destinado a
-pequenos comerciantes que trabalham com a revenda de garrafões de água.
+### 1.1. Objetivo Geral
 
-O sistema tem como finalidade apoiar o controle de produtos, clientes,
-estoque e pedidos, permitindo organizar as atividades comerciais do
-negócio.
+Disponibilizar ao comerciante recursos objetivos para cadastrar e gerenciar produtos e clientes, registrar pedidos, acompanhar e atualizar seus status e controlar a disponibilidade dos itens em estoque.
 
-### 1.1. Objetivo geral
+### 1.2. Público-Alvo
 
-Disponibilizar ao comerciante recursos para cadastrar e gerenciar
-produtos e clientes, registrar pedidos, acompanhar seus status e
-controlar a disponibilidade dos produtos em estoque.
+O sistema destina-se a pequenos comerciantes e revendedores de água que operam diretamente o atendimento e as entregas e necessitam organizar suas vendas e acompanhar pedidos pelo celular ou computador.
 
-### 1.2. Público-alvo
+### 1.3. Escopo da Primeira Versão
 
-Pequenos comerciantes e revendedores de água que precisam organizar suas
-vendas e acompanhar seus pedidos.
+A primeira versão do Água Fácil contempla as operações essenciais do ciclo de vendas e controle de estoque, garantindo a integridade do histórico comercial. Estão incluídas nesta entrega:
 
-### 1.3. Escopo da primeira versão
+- Cadastro, consulta e edição de produtos.
+- Cadastro, consulta e edição de clientes.
+- Consulta da disponibilidade atual de estoque.
+- Sinalização automática de produtos que necessitam de reposição.
+- Cadastro de pedidos vinculados a clientes ativos.
+- Seleção de um ou mais produtos disponíveis e suas respectivas quantidades.
+- Apresentação dos preços unitários, subtotais por item e valor total antes da confirmação do pedido.
+- Consulta dos pedidos registrados.
+- Acompanhamento e atualização do status dos pedidos diretamente na tela de pedidos.
+- Cancelamento de pedidos com devolução única das quantidades ao estoque.
+- Preservação do histórico de pedidos, produtos e clientes relacionados.
 
-A primeira versão do sistema contemplará:
+### 1.4. Fora do Escopo da Primeira Versão
 
--   Cadastro, consulta e edição de produtos.
--   Cadastro, consulta e edição de clientes.
--   Consulta da disponibilidade de estoque.
--   Sinalização de produtos que precisam de reposição.
--   Cadastro de pedidos vinculados a clientes.
--   Seleção de um ou mais produtos e suas respectivas quantidades.
--   Apresentação dos preços unitários, subtotais e valor total antes da
-    confirmação do pedido.
--   Consulta dos pedidos cadastrados.
--   Acompanhamento e atualização do status dos pedidos.
--   Cancelamento de pedidos com tratamento da disponibilidade do
-    estoque.
--   Preservação do histórico de pedidos, produtos e clientes
-    relacionados.
+Para manter o projeto enxuto e adequado a uma entrega inicial controlada, as funcionalidades listadas abaixo não fazem parte da primeira versão, podendo ser avaliadas em ciclos futuros:
 
-### 1.4. Fora do escopo da primeira versão
+- Integração com WhatsApp.
+- Emissão de notas fiscais.
+- Integração com sistemas ou meios de pagamento.
+- Gestão financeira completa.
+- Relatórios avançados e painéis analíticos (dashboards).
+- Controle de múltiplos estabelecimentos.
+- Aplicativo nativo para Android ou iOS.
 
-Não fazem parte da primeira versão:
+---
 
--   Integração com WhatsApp.
--   Emissão de notas fiscais.
--   Integração com sistemas de pagamento.
--   Gestão financeira completa.
--   Relatórios avançados e dashboards.
--   Controle de múltiplos estabelecimentos.
--   Aplicativo nativo para Android ou iOS.
+## 2. Requisitos Funcionais (RF)
 
-Essas funcionalidades poderão ser avaliadas em versões futuras.
+Os requisitos funcionais estabelecem os serviços, validações e comportamentos que o sistema deve oferecer ao usuário durante a operação.
 
-------------------------------------------------------------------------
+### RF01 — Cadastro de Produtos
 
-## 2. Requisitos funcionais (RF)
+O sistema deverá permitir o cadastro de produtos com as informações necessárias para controle comercial e de estoque. Os campos obrigatórios para o registro são:
 
-Os requisitos funcionais descrevem os serviços e comportamentos que o
-sistema deverá oferecer ao usuário.
+- Nome do produto.
+- Preço de venda.
+- Quantidade disponível em estoque.
+- Quantidade mínima de estoque.
 
-### RF01 --- Cadastro de produtos
+**Critério de aceitação:** Após a confirmação do cadastro, o produto deverá aparecer na consulta de produtos e ficar disponível para seleção no cadastro de pedidos, desde que esteja ativo.
 
-O sistema deverá permitir o cadastro de produtos com as seguintes
-informações:
+### RF02 — Consulta de Produtos
 
--   Nome do produto.
--   Preço de venda.
--   Quantidade disponível em estoque.
--   Quantidade mínima de estoque.
+O sistema deverá apresentar uma listagem de produtos que permita ao comerciante visualizar rapidamente a disponibilidade e a necessidade de reposição. A listagem deverá conter, no mínimo:
 
-**Critério de aceitação:** após o cadastro, o produto deverá aparecer na
-consulta de produtos e ficar disponível para seleção no cadastro de
-pedidos, desde que esteja ativo.
+- Nome.
+- Preço de venda.
+- Quantidade disponível em estoque.
+- Quantidade mínima de estoque.
+- Situação de reposição.
 
-### RF02 --- Consulta de produtos
+**Critério de aceitação:** Para cada produto, o sistema deverá comparar a quantidade disponível em estoque com a quantidade mínima cadastrada. Quando a quantidade disponível for menor ou igual à quantidade mínima, deverá exibir a indicação "Necessita reposição". Quando for maior, deverá exibir "Estoque suficiente".
 
-O sistema deverá apresentar uma listagem de produtos contendo, no
-mínimo:
+### RF03 — Edição de Produtos
 
--   Nome.
--   Preço de venda.
--   Quantidade disponível em estoque.
--   Quantidade mínima de estoque.
--   Situação de reposição.
+O sistema deverá permitir a alteração das informações de um produto cadastrado para refletir mudanças de nome, preço ou níveis de estoque.
 
-**Critério de aceitação:** para cada produto, o sistema deverá comparar
-a quantidade disponível em estoque com a quantidade mínima cadastrada.
-Quando a quantidade disponível for menor ou igual à quantidade mínima,
-deverá exibir a indicação **"Necessita reposição"**. Quando for maior,
-deverá exibir **"Estoque suficiente"**.
+**Critério de aceitação:** Após a confirmação da edição, a consulta de produtos deverá apresentar os dados atualizados. A alteração do preço de venda não deverá modificar os preços registrados em pedidos anteriores.
 
-### RF03 --- Edição de produtos
+### RF04 — Cadastro de Clientes
 
-O sistema deverá permitir a alteração das informações de um produto
-cadastrado.
+O sistema deverá permitir o cadastro de clientes com os dados básicos de identificação e contato necessários para o atendimento. Os campos previstos são:
 
-**Critério de aceitação:** após a confirmação da edição, a consulta de
-produtos deverá apresentar os dados atualizados. A alteração do preço de
-venda não deverá modificar os preços registrados em pedidos anteriores.
+- Nome.
+- Telefone.
 
-### RF04 --- Cadastro de clientes
+**Critério de aceitação:** Após a confirmação do cadastro, o cliente deverá aparecer na consulta de clientes e ficar disponível para seleção durante a criação de pedidos, desde que esteja ativo.
 
-O sistema deverá permitir o cadastro de clientes com as seguintes
-informações:
+### RF05 — Consulta de Clientes
 
--   Nome.
--   Telefone.
+O sistema deverá apresentar uma listagem dos clientes cadastrados para localização rápida durante o atendimento. A listagem deverá conter, no mínimo:
 
-**Critério de aceitação:** após o cadastro, o cliente deverá aparecer na
-consulta de clientes e ficar disponível para seleção durante a criação
-de pedidos, desde que esteja ativo.
+- Nome.
+- Telefone.
+- Situação do cadastro.
 
-### RF05 --- Consulta de clientes
+**Critério de aceitação:** Todo cliente cadastrado e não excluído do histórico deverá poder ser localizado na listagem por seu nome ou telefone. Clientes desativados deverão permanecer identificáveis e apresentar a indicação "Inativo", sem ficar disponíveis para novos pedidos.
 
-O sistema deverá apresentar uma listagem dos clientes cadastrados,
-contendo, no mínimo:
+### RF06 — Edição de Clientes
 
--   Nome.
--   Telefone.
--   Situação do cadastro.
+O sistema deverá permitir a alteração das informações de clientes cadastrados sempre que houver atualização de nome ou telefone.
 
-**Critério de aceitação:** todo cliente cadastrado e não excluído do
-histórico deverá poder ser localizado na listagem por seu nome ou
-telefone. Clientes desativados deverão permanecer identificáveis e
-apresentar a indicação **"Inativo"**, sem ficar disponíveis para novos
-pedidos.
+**Critério de aceitação:** Após a confirmação da edição, a consulta de clientes deverá apresentar os dados atualizados. A alteração dos dados cadastrais não deverá modificar a identificação nem os dados históricos dos pedidos já registrados.
 
-### RF06 --- Edição de clientes
+### RF07 — Consulta de Pedidos
 
-O sistema deverá permitir a alteração das informações de clientes
-cadastrados.
+O sistema deverá permitir a consulta dos pedidos registrados para acompanhamento operacional das vendas e entregas. A listagem deverá apresentar, no mínimo:
 
-**Critério de aceitação:** após a confirmação da edição, a consulta de
-clientes deverá apresentar os dados atualizados. A alteração dos dados
-cadastrais não deverá modificar a identificação nem os dados históricos
-dos pedidos já registrados.
+- Número ou identificador do pedido.
+- Nome do cliente.
+- Data do pedido.
+- Valor total.
+- Status atual.
 
-### RF07 --- Consulta de pedidos
+**Critério de aceitação:** Cada pedido deverá aparecer na listagem com os cinco dados especificados. O valor total apresentado deverá corresponder à soma dos subtotais dos itens registrados no pedido.
 
-O sistema deverá permitir a consulta dos pedidos registrados.
+### RF08 — Cadastro de Pedidos
 
-A listagem deverá apresentar, no mínimo:
+O sistema deverá permitir o registro de um pedido associado a um cliente previamente cadastrado e disponível, conduzindo o usuário por etapas claras de conferência antes da efetivação. O processo deverá permitir:
 
--   Número ou identificador do pedido.
--   Nome do cliente.
--   Data do pedido.
--   Valor total.
--   Status atual.
+1. Selecionar um cliente.
+2. Selecionar um ou mais produtos disponíveis.
+3. Informar a quantidade desejada de cada produto.
+4. Visualizar o preço unitário de cada produto.
+5. Visualizar o subtotal de cada item.
+6. Visualizar o valor total do pedido.
+7. Conferir as informações antes da confirmação.
+8. Confirmar o cadastro do pedido.
 
-**Critério de aceitação:** cada pedido deverá aparecer na listagem com
-os cinco dados especificados. O valor total apresentado deverá
-corresponder à soma dos subtotais dos itens registrados no pedido.
+**Critério de aceitação:** Após a confirmação, o pedido deverá permanecer registrado com o cliente, a data, o status inicial (Em aberto), os produtos, as quantidades e os preços unitários praticados no momento da venda. Se o registro não puder ser concluído, o sistema não deverá apresentar um pedido parcialmente cadastrado nem alterar parcialmente a disponibilidade do estoque.
 
-### RF08 --- Cadastro de pedidos
+### RF09 — Validação do Cliente no Pedido
 
-O sistema deverá permitir o registro de um pedido associado a um cliente
-previamente cadastrado e disponível.
+O sistema deverá verificar se o cliente selecionado existe e está disponível para a realização de novos pedidos. Caso o cliente não esteja cadastrado ou esteja indisponível, o sistema deverá informar que é necessário selecionar um cliente válido.
 
-O processo deverá permitir:
+**Critério de aceitação:** O sistema não deverá permitir a confirmação de um pedido sem um cliente existente e ativo.
 
-1.  Selecionar um cliente.
-2.  Selecionar um ou mais produtos disponíveis.
-3.  Informar a quantidade desejada de cada produto.
-4.  Visualizar o preço unitário de cada produto.
-5.  Visualizar o subtotal de cada item.
-6.  Visualizar o valor total do pedido.
-7.  Conferir as informações antes da confirmação.
-8.  Confirmar o cadastro do pedido.
+### RF10 — Validação dos Produtos no Pedido
 
-**Critério de aceitação:** após a confirmação, o pedido deverá
-permanecer registrado com o cliente, a data, o status inicial, os
-produtos, as quantidades e os preços unitários praticados no momento da
-venda. Se o registro não puder ser concluído, o sistema não deverá
-apresentar um pedido parcialmente cadastrado nem alterar parcialmente a
-disponibilidade do estoque.
+O sistema deverá verificar se cada produto selecionado existe e está disponível para a realização de novos pedidos.
 
-### RF09 --- Validação do cliente no pedido
+**Critério de aceitação:** O sistema não deverá permitir a confirmação de um pedido que contenha produto inexistente ou inativo. O usuário deverá ser informado sobre qual produto está indisponível.
 
-O sistema deverá verificar se o cliente selecionado existe e está
-disponível para a realização de novos pedidos.
+### RF11 — Validação de Quantidade e Estoque
 
-Caso o cliente não esteja cadastrado ou esteja indisponível, o sistema
-deverá informar que é necessário selecionar um cliente válido.
+O sistema deverá verificar se as quantidades informadas são válidas e se existe estoque suficiente para atender ao pedido, respeitando as seguintes condições:
 
-**Critério de aceitação:** o sistema não deverá permitir a confirmação
-de um pedido sem um cliente existente e ativo.
+- A quantidade deverá ser um número inteiro maior que zero.
+- A quantidade solicitada de cada produto, considerada a soma de suas ocorrências no mesmo pedido, não poderá ultrapassar a quantidade disponível.
+- O sistema deverá informar quando o estoque for insuficiente.
+- O estoque deverá ser atualizado após a confirmação bem-sucedida do pedido.
 
-### RF10 --- Validação dos produtos no pedido
+**Critério de aceitação:** O sistema não deverá confirmar pedidos com quantidade igual a zero, negativa, não inteira ou superior ao estoque disponível. Quando houver mais de uma linha para o mesmo produto, deverá considerar a soma das quantidades dessas linhas. Após a confirmação, a disponibilidade deverá ser reduzida pelas quantidades registradas.
 
-O sistema deverá verificar se cada produto selecionado existe e está
-disponível para a realização de novos pedidos.
+### RF12 — Cálculo Automático dos Valores
 
-**Critério de aceitação:** o sistema não deverá permitir a confirmação
-de um pedido que contenha produto inexistente ou inativo. O usuário
-deverá ser informado sobre o produto indisponível.
+O sistema deverá calcular automaticamente os valores dos produtos selecionados com base nas seguintes fórmulas:
 
-### RF11 --- Validação de quantidade e estoque
+- Subtotal do item = quantidade × preço unitário.
+- Valor total do pedido = soma dos subtotais dos itens.
 
-O sistema deverá verificar se as quantidades informadas são válidas e se
-existe estoque suficiente para atender ao pedido.
+**Critério de aceitação:** Antes da confirmação, o usuário deverá visualizar o preço unitário e o subtotal de cada item, além do valor total do pedido. Os valores apresentados deverão corresponder às fórmulas especificadas e aos preços praticados no momento da confirmação.
 
-Regras:
+### RF13 — Armazenamento do Preço Praticado
 
--   A quantidade deverá ser um número inteiro maior que zero.
--   A quantidade solicitada de cada produto, considerada a soma de suas
-    ocorrências no mesmo pedido, não poderá ultrapassar a quantidade
-    disponível.
--   O sistema deverá informar quando o estoque for insuficiente.
--   O estoque deverá ser atualizado após a confirmação bem-sucedida do
-    pedido.
+O sistema deverá preservar o preço unitário de cada produto no momento da realização do pedido, garantindo a fidelidade financeira do histórico.
 
-**Critério de aceitação:** o sistema não deverá confirmar pedidos com
-quantidade igual a zero, negativa, não inteira ou superior ao estoque
-disponível. Quando houver mais de uma linha para o mesmo produto, deverá
-considerar a soma das quantidades dessas linhas. Após a confirmação, a
-disponibilidade deverá ser reduzida pelas quantidades registradas.
+**Critério de aceitação:** Após a alteração do preço atual de um produto, os pedidos registrados anteriormente deverão continuar apresentando o preço unitário e os valores correspondentes à data de cada venda.
 
-### RF12 --- Cálculo automático dos valores
+### RF14 — Atualização do Status do Pedido
 
-O sistema deverá calcular automaticamente os valores dos produtos
-selecionados.
+O sistema deverá permitir que o usuário consulte e atualize o status de cada pedido diretamente na tela de pedidos. Os estados previstos para a primeira versão são:
 
-**Fórmulas:**
+- Em aberto (status inicial do pedido recém-registrado).
+- Em preparação.
+- Saiu para entrega.
+- Entregue.
+- Cancelado.
 
--   Subtotal do item = quantidade × preço unitário.
--   Valor total do pedido = soma dos subtotais dos itens.
+**Critério de aceitação:** O usuário deverá conseguir alterar o status de qualquer pedido não cancelado diretamente na tela de pedidos, inclusive corrigindo um pedido marcado como Entregue para outro estado não cancelado em caso de erro operacional. Toda alteração de status deverá exibir uma janela de confirmação explícita antes de ser efetivada. Após a confirmação, o novo status deverá aparecer imediatamente na consulta de pedidos. Um pedido Cancelado deverá permanecer identificado como cancelado e não poderá retornar a um estado anterior.
 
-**Critério de aceitação:** antes da confirmação, o usuário deverá
-visualizar o preço unitário e o subtotal de cada item, além do valor
-total do pedido. Os valores apresentados deverão corresponder às
-fórmulas especificadas e aos preços praticados no momento da
-confirmação.
+### RF15 — Cancelamento e Preservação do Histórico
 
-### RF13 --- Armazenamento do preço praticado
+O sistema deverá permitir o cancelamento de pedidos sem remover seus registros históricos. Quando um pedido for cancelado, as quantidades anteriormente descontadas do estoque deverão ser devolvidas à disponibilidade, respeitando a regra de que a devolução ocorra uma única vez para cada pedido.
 
-O sistema deverá preservar o preço unitário de cada produto no momento
-da realização do pedido.
+**Critério de aceitação:** Após a confirmação do cancelamento, o pedido deverá continuar disponível para consulta com o status "Cancelado". O estoque deverá ser acrescido das quantidades dos itens do pedido uma única vez. Uma nova tentativa de cancelar o mesmo pedido não deverá devolver o estoque novamente.
 
-**Critério de aceitação:** após a alteração do preço atual de um
-produto, os pedidos registrados anteriormente deverão continuar
-apresentando o preço unitário e os valores correspondentes à data de
-cada venda.
+### RF16 — Preservação dos Cadastros Utilizados em Pedidos
 
-### RF14 --- Atualização do status do pedido
+O sistema deverá impedir a exclusão definitiva de produtos e clientes que estejam vinculados a pedidos registrados. Quando necessário, deverá permitir a desativação desses cadastros.
 
-O sistema deverá permitir que o usuário consulte e atualize o status de
-cada pedido.
+**Critério de aceitação:** A desativação de um produto ou cliente não deverá remover nem alterar os dados históricos dos pedidos relacionados. Cadastros inativos não deverão ficar disponíveis para novos pedidos, mas deverão continuar identificáveis na consulta do histórico.
 
-Os estados previstos para a primeira versão são:
+---
 
--   Pendente.
--   Em preparação.
--   Saiu para entrega.
--   Entregue.
--   Cancelado.
+## 3. Requisitos Não Funcionais (RNF)
 
-**Critério de aceitação:** o usuário deverá conseguir selecionar um dos
-estados previstos para um pedido não cancelado. Após a confirmação da
-alteração, o novo status deverá aparecer na consulta de pedidos. Um
-pedido cancelado deverá permanecer identificado como cancelado e não
-poderá voltar a um estado anterior por meio da atualização comum de
-status. **\[DEFINIR/VALIDAR\]** se serão permitidas outras transições
-entre os estados não cancelados.
+Os requisitos não funcionais definem os atributos de qualidade, desempenho, usabilidade, acessibilidade e condições operacionais acordados para a primeira versão.
 
-### RF15 --- Cancelamento e preservação do histórico
+### RNF01 — Usabilidade
 
-O sistema deverá permitir o cancelamento de pedidos sem remover seus
-registros históricos.
+O sistema deverá permitir que o usuário conclua as operações principais de forma ágil e sem depender de instruções externas.
 
-Quando um pedido for cancelado, as quantidades anteriormente descontadas
-do estoque deverão ser devolvidas à disponibilidade, respeitando a regra
-de que a devolução ocorra uma única vez para cada pedido.
+**Critério de aceitação:** Um usuário que conheça os dados necessários deverá conseguir concluir cada operação principal — cadastro de produto, cadastro de cliente e registro de pedido — em uma média de até 5 etapas de interação por operação (desconsiderando o tempo de digitação dos dados), devendo o fluxo exato de passos ser mapeado e validado na prática com o usuário final durante a homologação.
 
-**Critério de aceitação:** após o cancelamento, o pedido deverá
-continuar disponível para consulta com o status **"Cancelado"**. O
-estoque deverá ser acrescido das quantidades dos itens do pedido uma
-única vez. Uma nova tentativa de cancelar o mesmo pedido não deverá
-devolver o estoque novamente.
+### RNF02 — Responsividade
 
-### RF16 --- Preservação dos cadastros utilizados em pedidos
+O sistema deverá adaptar-se a qualquer tipo de aparelho utilizado pelo comerciante, incluindo smartphones de telas pequenas, tablets e computadores, sem perda de conteúdo ou de funcionalidades essenciais.
 
-O sistema deverá impedir a exclusão definitiva de produtos e clientes
-que estejam vinculados a pedidos registrados.
+**Critério de aceitação:** As telas de cadastro, consulta e pedidos deverão permanecer utilizáveis em larguras de viewport a partir de 320 pixels até telas de computador, sem rolagem horizontal da página. Em larguras de 320, 360, 390, 768 e 1366 pixels, todos os campos e controles principais deverão permanecer visíveis e operáveis.
 
-Quando necessário, deverá permitir a desativação desses cadastros.
+### RNF03 — Desempenho
 
-**Critério de aceitação:** a desativação de um produto ou cliente não
-deverá remover nem alterar os dados históricos dos pedidos relacionados.
-Cadastros inativos não deverão ficar disponíveis para novos pedidos, mas
-deverão continuar identificáveis na consulta do histórico.
+O sistema deverá responder às operações usuais dentro de limites de tempo compatíveis com a rotina de atendimento e entregas externas.
 
-------------------------------------------------------------------------
+**Critério de aceitação:** Em condições normais de operação, com até 500 produtos, 1.000 clientes e 5.000 pedidos registrados, 95% das consultas e operações de cadastro, edição e atualização deverão apresentar resposta em até 2 segundos, incluindo a exibição dos primeiros resultados ao abrir uma listagem. O cumprimento desse limite deverá ser verificado tanto em rede Wi-Fi quanto, principalmente, em conexão móvel 4G em uso externo (rua).
 
-## 3. Requisitos não funcionais (RNF)
+### RNF04 — Persistência das Informações
 
-Os requisitos não funcionais definem atributos de qualidade e condições
-de operação do sistema. Os valores propostos abaixo deverão ser
-validados com o responsável pelo projeto antes da aprovação definitiva.
+As informações confirmadas pelo usuário deverão permanecer disponíveis após o encerramento e a reabertura do sistema.
 
-### RNF01 --- Usabilidade
+**Critério de aceitação:** Após cadastrar ou alterar um produto, cliente ou pedido e encerrar normalmente a aplicação, os dados confirmados deverão continuar disponíveis na próxima abertura. Uma operação não confirmada não deverá ser apresentada como concluída.
 
-O sistema deverá permitir que o usuário conclua as operações principais
-sem depender de instruções externas.
+### RNF05 — Acesso e Rastreabilidade
 
-**Critério de aceitação:** um usuário que conheça os dados necessários
-deverá conseguir: - cadastrar um produto em até 5 etapas de interação; -
-cadastrar um cliente em até 4 etapas de interação; - registrar um pedido
-com um cliente e até 3 produtos em até 8 etapas de interação,
-desconsiderando o tempo de digitação dos dados.
+Na primeira versão, o sistema será utilizado exclusivamente pelo proprietário em seu próprio dispositivo móvel, dispensando tela de login ou senha de acesso, mas mantendo registro de rastreabilidade dos acessos realizados.
 
-**Limites propostos:** `[DEFINIR/VALIDAR]` --- confirmar se a contagem
-de etapas atende ao fluxo real da interface.
+**Critério de aceitação:** O acesso às funcionalidades da primeira versão deverá ocorrer diretamente, sem exigência de autenticação por senha. O sistema deverá registrar o histórico de acessos para fins de rastreabilidade, desde que esse registro não introduza lentidão perceptível nem degrade o tempo de resposta definido no RNF03 durante o uso em dispositivos móveis.
 
-### RNF02 --- Responsividade
+### RNF06 — Proteção Contra Ações Acidentais
 
-O sistema deverá permitir a utilização em smartphones e computadores,
-sem perda de conteúdo ou de funcionalidades essenciais.
+O sistema deverá oferecer proteção explícita contra alterações ou cancelamentos involuntários de registros comerciais durante o uso em telas móveis.
 
-**Critério de aceitação:** as telas de cadastro, consulta e pedidos
-deverão permanecer utilizáveis em larguras de viewport a partir de 320
-pixels, sem rolagem horizontal da página. Em larguras de 320, 360, 390,
-768 e 1366 pixels, os campos e controles principais deverão permanecer
-visíveis e operáveis.
+**Critério de aceitação:** 100% das operações que criem, alterem, desativem ou cancelem registros (produtos, clientes e pedidos, incluindo alterações de status) deverão exibir uma confirmação explícita ("Tem certeza?") antes de efetivar a mudança. Mensagens de erro apresentadas na interface não deverão expor credenciais ou detalhes técnicos internos.
 
-**Limite proposto:** 320 pixels como largura mínima de viewport.
-`[DEFINIR/VALIDAR]`
+### RNF07 — Confiabilidade das Operações
 
-### RNF03 --- Desempenho
+O sistema deverá apresentar ao usuário resultados coerentes com o estado efetivo das operações realizadas.
 
-O sistema deverá responder às operações usuais dentro de limites de
-tempo definidos.
+**Critério de aceitação:** Em caso de falha durante o registro de um pedido, o sistema deverá informar que o pedido não foi concluído. Não deverá existir pedido incompleto apresentado como confirmado, nem alteração parcial da disponibilidade de estoque decorrente dessa tentativa.
 
-**Critério de aceitação:** em condições normais de operação, com até 500
-produtos, 1.000 clientes e 5.000 pedidos registrados, 95% das consultas
-e operações de cadastro, edição e atualização deverão apresentar
-resposta em até 2 segundos. A abertura de uma listagem deverá apresentar
-os primeiros resultados em até 2 segundos.
+### RNF08 — Acessibilidade e Legibilidade
 
-**Condições propostas:** `[DEFINIR/VALIDAR]` --- especificar ambiente de
-execução, conexão de rede e dispositivo de referência para que a medição
-seja reproduzível.
+As informações e os controles deverão ser legíveis e operáveis em telas pequenas e em ambientes externos com alta luminosidade, inclusive por usuários com limitações de visão ou precisão de toque.
 
-### RNF04 --- Persistência das informações
+**Critério de aceitação:** Como requisito obrigatório da primeira versão, seguindo as diretrizes WCAG 2.2 nível AA aplicáveis: textos comuns deverão possuir tamanho mínimo de 14 pixels; textos essenciais de formulários e botões deverão possuir tamanho mínimo de 16 pixels; controles interativos deverão possuir área de toque mínima de 44 × 44 pixels; textos e controles deverão manter contraste mínimo de 4,5:1.
 
-As informações confirmadas pelo usuário deverão permanecer disponíveis
-após o encerramento e a reabertura do sistema.
+### RNF09 — Compatibilidade
 
-**Critério de aceitação:** após cadastrar ou alterar um produto, cliente
-ou pedido e encerrar normalmente a aplicação, os dados confirmados
-deverão continuar disponíveis na próxima abertura. Uma operação não
-confirmada não deverá ser apresentada como concluída.
+O sistema deverá funcionar adequadamente nos principais navegadores utilizados em dispositivos móveis e computadores.
 
-### RNF05 --- Confidencialidade das informações
+**Critério de aceitação:** As operações principais deverão funcionar nas duas versões estáveis mais recentes, na data de publicação de cada versão do sistema, dos seguintes navegadores:
 
-As informações comerciais e os dados pessoais dos clientes deverão ser
-apresentados somente a pessoas autorizadas a utilizar o sistema.
+- Google Chrome para Android e para desktop (prioridade principal).
+- Brave para Android e para desktop.
+- Safari para iOS.
+- Mozilla Firefox para desktop.
 
-**Critério de aceitação:** `[DEFINIR/VALIDAR]` --- definir se a primeira
-versão terá autenticação individual, senha de acesso ou outro mecanismo
-de restrição. Após a definição, o sistema deverá impedir o acesso às
-informações por pessoas não autorizadas.
+### RNF10 — Eficiência no Uso de Recursos
 
-### RNF06 --- Proteção durante a utilização
+O sistema deverá manter o consumo de memória e de dados compatível com dispositivos móveis de entrada e conexões móveis comuns.
 
-O sistema deverá oferecer proteção adequada contra acesso acidental ou
-uso indevido das operações disponíveis.
+**Critério de aceitação:** Em qualquer smartphone de entrada equipado com 2 GB de memória RAM, a interface deverá permitir a realização dos fluxos principais sem encerramentos inesperados ou travamentos. A transferência inicial da interface, desconsiderados conteúdos variáveis e imagens externas, deverá ser de até 1 MB, priorizando o funcionamento fluido em rede 4G.
 
-**Critério de aceitação:** ações que alterem ou cancelem registros
-deverão exigir uma confirmação explícita do usuário antes de serem
-efetivadas. Mensagens de erro não deverão apresentar senhas, credenciais
-ou detalhes técnicos internos.
+---
 
-**Limite proposto:** confirmação explícita em 100% das operações de
-cancelamento de pedidos e desativação de produtos ou clientes.
-`[DEFINIR/VALIDAR]`
+## 4. Regras de Negócio (RN)
 
-### RNF07 --- Confiabilidade das operações
+As regras de negócio estabelecem as restrições e cálculos invariantes do domínio do Água Fácil, que devem ser respeitados independentemente da solução técnica adotada.
 
-O sistema deverá apresentar ao usuário resultados coerentes com o estado
-efetivo das operações realizadas.
+| Código | Regra de Negócio |
+| :--- | :--- |
+| RN01 | Todo pedido deverá estar associado a um cliente cadastrado e ativo. |
+| RN02 | Todo item de pedido deverá estar associado a um produto cadastrado e ativo no momento da confirmação do pedido. |
+| RN03 | A quantidade solicitada deverá ser um número inteiro maior que zero. |
+| RN04 | A quantidade total solicitada de um produto em um pedido não poderá ultrapassar sua disponibilidade em estoque. |
+| RN05 | O preço unitário registrado no pedido deverá corresponder ao preço praticado no momento da venda. |
+| RN06 | O subtotal de cada item deverá corresponder à multiplicação da quantidade pelo preço unitário. |
+| RN07 | O valor total do pedido deverá corresponder à soma dos subtotais de seus itens. |
+| RN08 | O pedido deverá receber automaticamente a data de seu registro. |
+| RN09 | O pedido deverá receber automaticamente o status inicial definido para o sistema: Em aberto. |
+| RN10 | Pedidos cancelados deverão preservar seus registros e informações históricas. |
+| RN11 | Produtos e clientes vinculados a pedidos anteriores não deverão ser excluídos definitivamente. |
+| RN12 | O estoque deverá ser atualizado de maneira consistente após a confirmação ou o cancelamento de um pedido. A devolução decorrente de um cancelamento deverá ocorrer uma única vez. |
 
-**Critério de aceitação:** em caso de falha durante o registro de um
-pedido, o sistema deverá informar que o pedido não foi concluído. Não
-deverá existir pedido incompleto apresentado como confirmado, nem
-alteração parcial da disponibilidade de estoque decorrente dessa
-tentativa.
+---
 
-### RNF08 --- Acessibilidade e legibilidade
+## 5. Fluxo Principal de Utilização
 
-As informações e os controles deverão ser legíveis e operáveis em telas
-pequenas, inclusive por usuários com limitações de visão ou precisão de
-toque.
+A sequência abaixo descreve a jornada operacional esperada para o usuário no gerenciamento diário de produtos, clientes e pedidos dentro do sistema:
 
-**Critério de aceitação:** textos comuns deverão possuir tamanho mínimo
-de 14 pixels; textos essenciais de formulários e botões, mínimo de 16
-pixels; controles interativos deverão possuir área de toque mínima de 44
-× 44 pixels; textos e controles deverão manter contraste mínimo de
-4,5:1, exceto elementos aos quais a referência de acessibilidade
-aplicável permita outro limite.
-
-**Referência proposta:** WCAG 2.2 nível AA para contraste e princípios
-aplicáveis de acessibilidade. `[DEFINIR/VALIDAR]`
-
-### RNF09 --- Compatibilidade
-
-O sistema deverá funcionar nas versões de navegadores definidas para a
-primeira versão.
-
-**Critério de aceitação:** as operações principais deverão funcionar nas
-duas versões estáveis mais recentes, na data de publicação de cada
-versão do sistema, dos seguintes navegadores: - Google Chrome para
-Android; - Safari para iOS; - Google Chrome para desktop; - Mozilla
-Firefox para desktop.
-
-**Condição proposta:** `[DEFINIR/VALIDAR]` --- confirmar se todos os
-navegadores listados serão efetivamente suportados e se haverá
-necessidade de incluir outros.
-
-### RNF10 --- Eficiência no uso de recursos
-
-O sistema deverá manter o uso de recursos compatível com dispositivos
-móveis de entrada e conexões de internet comuns.
-
-**Critério de aceitação:** em um dispositivo de referência com 2 GB de
-memória RAM, a interface deverá permitir a realização dos fluxos
-principais sem encerramentos inesperados. A transferência inicial da
-interface, desconsiderados conteúdos variáveis e imagens externas,
-deverá ser de até 1 MB.
-
-**Condições propostas:** `[DEFINIR/VALIDAR]` --- definir dispositivo de
-referência, condições de rede e método de medição do tamanho
-transferido.
-
-------------------------------------------------------------------------
-
-## 4. Regras de negócio (RN)
-
-As regras de negócio definem condições que deverão ser respeitadas
-independentemente da forma como o sistema for implementado.
-
-  -----------------------------------------------------------------------
-  Código                              Regra
-  ----------------------------------- -----------------------------------
-  RN01                                Todo pedido deverá estar associado
-                                      a um cliente cadastrado e ativo.
-
-  RN02                                Todo item de pedido deverá estar
-                                      associado a um produto cadastrado e
-                                      ativo no momento da confirmação do
-                                      pedido.
-
-  RN03                                A quantidade solicitada deverá ser
-                                      um número inteiro maior que zero.
-
-  RN04                                A quantidade total solicitada de um
-                                      produto em um pedido não poderá
-                                      ultrapassar sua disponibilidade em
-                                      estoque.
-
-  RN05                                O preço unitário registrado no
-                                      pedido deverá corresponder ao preço
-                                      praticado no momento da venda.
-
-  RN06                                O subtotal de cada item deverá
-                                      corresponder à multiplicação da
-                                      quantidade pelo preço unitário.
-
-  RN07                                O valor total do pedido deverá
-                                      corresponder à soma dos subtotais
-                                      de seus itens.
-
-  RN08                                O pedido deverá receber
-                                      automaticamente a data de seu
-                                      registro.
-
-  RN09                                O pedido deverá receber
-                                      automaticamente o status inicial
-                                      definido para o sistema:
-                                      **Pendente**.
-
-  RN10                                Pedidos cancelados deverão
-                                      preservar seus registros e
-                                      informações históricas.
-
-  RN11                                Produtos e clientes vinculados a
-                                      pedidos anteriores não deverão ser
-                                      excluídos definitivamente.
-
-  RN12                                O estoque deverá ser atualizado de
-                                      maneira consistente após a
-                                      confirmação ou o cancelamento de um
-                                      pedido. A devolução decorrente de
-                                      um cancelamento deverá ocorrer uma
-                                      única vez.
-  -----------------------------------------------------------------------
-
-------------------------------------------------------------------------
-
-## 5. Fluxo principal de utilização
-
-O fluxo esperado para a utilização do Água Fácil será:
-
-1.  O usuário acessa o sistema.
-2.  Cadastra os produtos comercializados.
-3.  Cadastra os clientes.
-4.  Consulta ou edita informações de produtos e clientes.
-5.  Consulta a disponibilidade dos produtos e identifica aqueles que
-    precisam de reposição.
-6.  Acessa a seção de pedidos.
-7.  Consulta os pedidos existentes e seus respectivos status.
-8.  Inicia o cadastro de um novo pedido.
-9.  Seleciona um cliente ativo.
+1. O usuário acessa o sistema diretamente pelo navegador do dispositivo.
+2. Cadastra os produtos comercializados.
+3. Cadastra os clientes.
+4. Consulta ou edita informações de produtos e clientes (com confirmação explícita antes de efetivar alterações).
+5. Consulta a disponibilidade dos produtos e identifica aqueles sinalizados como "Necessita reposição".
+6. Acessa a seção de pedidos.
+7. Consulta os pedidos existentes e seus respectivos status.
+8. Inicia o cadastro de um novo pedido.
+9. Seleciona um cliente ativo.
 10. Seleciona um ou mais produtos ativos.
 11. Informa as quantidades desejadas.
 12. O sistema verifica a disponibilidade do estoque.
-13. O sistema apresenta os preços unitários, os subtotais e o valor
-    total.
+13. O sistema apresenta os preços unitários, os subtotais e o valor total.
 14. O usuário confere as informações.
-15. O usuário confirma o cadastro do pedido.
-16. O sistema registra o pedido e atualiza a disponibilidade do estoque.
-17. O usuário consulta e atualiza o status do pedido até sua conclusão,
-    ou realiza seu cancelamento quando necessário.
+15. O usuário confirma o cadastro do pedido na janela de confirmação.
+16. O sistema registra o pedido com o status Em aberto e atualiza a disponibilidade do estoque.
+17. O usuário consulta e atualiza o status do pedido na tela de pedidos (com confirmação explícita) até sua conclusão, ou realiza seu cancelamento quando necessário.
 
-------------------------------------------------------------------------
+---
 
-## 6. Critérios gerais de aceite da primeira versão
+## 6. Critérios Gerais de Aceite da Primeira Versão
 
-A primeira versão do Água Fácil será considerada aceita quando:
+A primeira versão do Água Fácil será considerada aceita quando todas as verificações funcionais e não funcionais listadas abaixo forem comprovadas em operação:
 
--   [ ] For possível cadastrar, consultar e editar produtos.
--   [ ] A consulta de produtos apresentar nome, preço, estoque, estoque
-    mínimo e situação de reposição.
--   [ ] Produtos com estoque menor ou igual ao mínimo forem sinalizados
-    como **"Necessita reposição"**.
--   [ ] For possível cadastrar, consultar e editar clientes.
--   [ ] A consulta de clientes apresentar nome, telefone e situação do
-    cadastro.
--   [ ] For possível visualizar pedidos com número, cliente, data, valor
-    total e status.
--   [ ] For possível selecionar um cliente e um ou mais produtos para um
-    pedido.
--   [ ] O sistema impedir pedidos sem cliente válido ou com produtos
-    indisponíveis.
--   [ ] O sistema impedir quantidades inválidas ou superiores ao estoque
-    disponível.
--   [ ] O sistema apresentar preços unitários, subtotais e total antes
-    da confirmação.
--   [ ] O sistema preservar os preços praticados nos pedidos anteriores.
--   [ ] O pedido, seus itens e a atualização do estoque serem concluídos
-    de forma consistente.
--   [ ] O usuário conseguir consultar e atualizar o status dos pedidos.
--   [ ] O cancelamento preservar o histórico e devolver o estoque uma
-    única vez.
--   [ ] Produtos e clientes relacionados a pedidos anteriores poderem
-    ser desativados sem perda do histórico.
--   [ ] Os critérios de aceitação dos RNFs aprovados serem atendidos.
+1. É possível cadastrar, consultar e editar produtos (com confirmação explícita ao criar ou alterar).
+2. A consulta de produtos apresenta nome, preço, estoque, estoque mínimo e situação de reposição.
+3. Produtos com estoque menor ou igual ao mínimo são sinalizados como "Necessita reposição".
+4. É possível cadastrar, consultar e editar clientes (com confirmação explícita ao criar ou alterar).
+5. A consulta de clientes apresenta nome, telefone e situação do cadastro.
+6. É possível visualizar pedidos com número, cliente, data, valor total e status.
+7. É possível selecionar um cliente e um ou mais produtos para um pedido.
+8. O sistema impede pedidos sem cliente válido ou com produtos indisponíveis.
+9. O sistema impede quantidades inválidas ou superiores ao estoque disponível.
+10. O sistema apresenta preços unitários, subtotais e valor total antes da confirmação.
+11. O sistema preserva os preços praticados nos pedidos anteriores após alterações no cadastro de produtos.
+12. O pedido, seus itens e a atualização do estoque são concluídos de forma consistente.
+13. O usuário consegue consultar e atualizar o status dos pedidos na tela de pedidos (inclusive corrigindo pedidos marcados como Entregue), sempre mediante confirmação explícita.
+14. O cancelamento preserva o histórico e devolve o estoque uma única vez.
+15. Produtos e clientes relacionados a pedidos anteriores podem ser desativados sem perda do histórico.
+16. Todos os critérios de aceitação dos requisitos não funcionais (RNF01 a RNF10) são atendidos, incluindo desempenho em 4G, compatibilidade com Chrome (prioritário), Brave, Safari e Firefox, responsividade a partir de 320 pixels, acessibilidade WCAG 2.2 AA e registro leve de rastreabilidade de acesso.
 
-------------------------------------------------------------------------
+---
 
-## 7. Itens movidos para o futuro Documento de Desenho/Arquitetura
+## 7. Diretrizes Reservadas para o Documento de Desenho e Arquitetura
 
-Os itens abaixo foram retirados desta especificação por descreverem
-decisões de solução, estrutura interna ou tecnologia, e não necessidades
-observáveis do usuário. Devem ser preservados para análise na etapa de
-desenho técnico.
+Os itens reunidos nesta seção foram retirados do corpo dos requisitos por descreverem decisões de solução técnica, estrutura interna ou mecanismos de implementação, e não necessidades observáveis do usuário. Eles devem orientar a elaboração do Documento de Desenho/Arquitetura.
 
-### 7.1. Modelo de dados previsto
+### 7.1. Modelo de Dados Previsto
 
-A versão anterior descrevia quatro entidades:
+A concepção inicial prevê quatro entidades principais para o armazenamento dos dados:
 
--   **Produtos:** identificador, nome, preço, quantidade em estoque,
-    quantidade mínima e situação de atividade.
--   **Clientes:** identificador, nome, telefone e situação de atividade.
--   **Pedidos:** identificador, referência ao cliente, data, status e
-    situação de atividade.
--   **Itens do pedido:** identificador, referência ao pedido, referência
-    ao produto, quantidade e preço unitário praticado.
+- **Produtos:** identificador, nome, preço, quantidade em estoque, quantidade mínima e situação de atividade.
+- **Clientes:** identificador, nome, telefone e situação de atividade.
+- **Pedidos:** identificador, referência ao cliente, data, status e situação de atividade.
+- **Itens do pedido:** identificador, referência ao pedido, referência ao produto, quantidade e preço unitário praticado.
 
-Relacionamentos previstos:
+Os relacionamentos previstos estabelecem que um cliente pode possuir vários pedidos, cada pedido pertence a um único cliente, um pedido pode possuir vários itens, um produto pode aparecer em vários itens de pedidos e cada item pertence a um pedido e faz referência a um produto.
 
--   Um cliente poderá possuir vários pedidos.
--   Cada pedido pertencerá a um único cliente.
--   Um pedido poderá possuir vários itens.
--   Um produto poderá aparecer em vários itens de pedidos.
--   Cada item pertencerá a um pedido e fará referência a um produto.
+### 7.2. Tecnologia de Armazenamento
 
-### 7.2. Tecnologia de armazenamento
+A concepção inicial prevê o uso de SQLite para persistência das informações na primeira versão.
 
-A versão anterior previa o uso de **SQLite** para persistência das
-informações na primeira versão.
+### 7.3. Organização Interna da Aplicação
 
-### 7.3. Organização interna da aplicação
+A concepção inicial prevê a separação do código em responsabilidades distintas de rotas e tratamento de requisições, acesso e operações sobre os dados, e apresentação das páginas, a ser detalhada na arquitetura sem constituir requisito funcional do usuário.
 
-A versão anterior previa a separação do código em responsabilidades de:
+### 7.4. Integridade, Segurança e Rastreabilidade Técnica
 
--   rotas e tratamento das requisições;
--   acesso e operações sobre os dados;
--   apresentação das páginas.
+Para atender aos requisitos aprovados na fase de desenho técnico, deverão ser avaliados e especificados:
 
-Essa organização deverá ser avaliada no documento de
-desenho/arquitetura, sem constituir requisito funcional do usuário.
+- Mecanismos de integridade referencial entre produtos, clientes, pedidos e itens.
+- Consultas parametrizadas para prevenção de injeção de SQL e validação de dados recebidos dos formulários.
+- Mecanismos transacionais de confirmação e reversão de operações.
+- Registro de logs no servidor (RNF05): implementação de registro de acessos em log do servidor para rastreabilidade, garantindo impacto mínimo de latência para não comprometer o uso em dispositivos móveis via 4G.
+- Mapeamento de operações de escrita (RNF06): mapeamento completo de todas as ações na interface que criam, alteram, desativam ou cancelam registros no armazenamento de dados para vincular caixas de diálogo de confirmação a 100% delas.
 
-### 7.4. Integridade e segurança na implementação
+### 7.5. Observações para a Etapa de Desenho
 
-A versão anterior mencionava:
+A etapa de desenho e arquitetura deverá avaliar como atender aos requisitos aprovados, incluindo persistência, relacionamentos, preservação histórica, atualização de estoque, segurança, rastreabilidade e organização interna. As escolhas técnicas deverão respeitar o escopo enxuto da primeira versão.
 
--   integridade referencial entre produtos, clientes, pedidos e itens;
--   consultas parametrizadas;
--   prevenção de injeção de SQL;
--   validação de dados recebidos dos formulários;
--   mecanismos transacionais de confirmação e reversão de operações.
+---
 
-Esses mecanismos não são especificados aqui como solução técnica
-obrigatória. O comportamento esperado para o usuário permanece descrito
-nos RF08, RF09, RF10, RF11, RF15 e nas regras de negócio
-correspondentes: não confirmar pedidos inválidos ou incompletos,
-preservar o histórico e manter o estoque consistente.
+## 8. Histórico e Controle de Revisão
 
-### 7.5. Observações para a etapa de desenho
+A tabela abaixo registra a evolução formal desta especificação até a aprovação da linha de base atual.
 
-A etapa de desenho/arquitetura deverá avaliar como atender aos
-requisitos aprovados, incluindo persistência, relacionamentos,
-preservação histórica, atualização de estoque, segurança e organização
-interna. As escolhas técnicas deverão respeitar o escopo enxuto da
-primeira versão.
-
-------------------------------------------------------------------------
-
-## 8. Histórico e controle de revisão
-
-  -----------------------------------------------------------------------
-  Versão                  Data                    Descrição
-  ----------------------- ----------------------- -----------------------
-  1.0                     23/11/2026              Documento original de
-                                                  requisitos.
-
-  2.0 --- proposta        01/12/2026              Reestruturação para
-                                                  concentrar a
-                                                  especificação no
-                                                  comportamento do
-                                                  produto, separar
-                                                  requisitos funcionais e
-                                                  atributos de qualidade,
-                                                  explicitar critérios de
-                                                  aceitação e transferir
-                                                  detalhes técnicos para
-                                                  o futuro documento de
-                                                  desenho/arquitetura.
-  -----------------------------------------------------------------------
-
-**Observação:** esta versão 2.0 é uma proposta para revisão humana. Os
-itens marcados com `[DEFINIR/VALIDAR]` e as decisões de transição de
-status precisam ser discutidos antes da aprovação como linha de base dos
-requisitos.
+| Versão | Data | Descrição |
+| :--- | :--- | :--- |
+| 1.0 | 23/11/2026 | Documento original de requisitos. |
+| 2.0 — proposta | 01/12/2026 | Reestruturação para concentrar a especificação no comportamento do produto, separar requisitos funcionais e atributos de qualidade, explicitar critérios de aceitação e transferir detalhes técnicos para o futuro documento de desenho/arquitetura. |
+| 2.0 — final | 03/12/2026 | Consolidação de todas as definições em aberto (RF14, RNF01–RNF03, RNF05–RNF06, RNF08–RNF10), alinhamento do status inicial para Em aberto, remoção de pendências e aprovação como linha de base da primeira versão. |
