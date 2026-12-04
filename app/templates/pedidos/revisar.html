@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}Conferir pedido · Água Fácil{% endblock %}
+{% block content %}
+<section class="form-page form-page-wide">
+  <a class="back-link" href="{{ url_for('main.novo_pedido') }}">← Voltar e editar pedido</a>
+  <div class="form-heading"><p class="eyebrow">CONFERÊNCIA</p><h1>Confira seu pedido</h1><p class="lead">Revise o cliente, os produtos, as quantidades e os valores antes de confirmar.</p></div>
+  {% if notice %}<div class="flash flash-warning" role="status">{{ notice }}</div>{% endif %}
+  {% if errors %}<div class="inline-errors" role="alert">{% for error in errors %}<p>{{ error }}</p>{% endfor %}</div>{% endif %}
+  <section class="panel customer-summary"><span class="summary-label">CLIENTE</span><strong>{{ cliente.nome }}</strong><span>{{ cliente.telefone }}</span></section>
+  <section class="panel review-panel">
+    <h2>Itens do pedido</h2>
+    <div class="review-items">
+      {% for linha in linhas %}
+        <article class="review-item">
+          <div class="review-item-main"><strong>{{ linha.produto_nome }}</strong><span>{{ linha.quantidade }} × {{ linha.preco_centavos|brl }}</span></div>
+          <strong class="review-subtotal">{{ linha.subtotal_centavos|brl }}</strong>
+        </article>
+      {% endfor %}
+    </div>
+    <div class="review-total"><span>Valor total</span><strong>{{ total_centavos|brl }}</strong></div>
+  </section>
+  <form method="post" action="{{ url_for('main.confirmar_pedido') }}" class="confirm-order-form" data-confirm="Tem certeza? Deseja confirmar o cadastro deste pedido e atualizar o estoque?">
+    <input type="hidden" name="cliente_id" value="{{ cliente.id }}">
+    <input type="hidden" name="cliente_nome_preview" value="{{ cliente.nome }}">
+    <input type="hidden" name="cliente_telefone_preview" value="{{ cliente.telefone }}">
+    {% for linha in linhas %}
+      <input type="hidden" name="produto_id" value="{{ linha.produto_id }}">
+      <input type="hidden" name="quantidade" value="{{ linha.quantidade }}">
+      <input type="hidden" name="preco_unitario_centavos" value="{{ linha.preco_centavos }}">
+      <input type="hidden" name="produto_nome_preview" value="{{ linha.produto_nome }}">
+    {% endfor %}
+    <div class="form-actions"><a class="button button-secondary" href="{{ url_for('main.novo_pedido') }}">Voltar e editar</a><button class="button button-primary" type="submit">Confirmar pedido</button></div>
+  </form>
+</section>
+{% endblock %}

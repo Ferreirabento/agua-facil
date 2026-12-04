@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Início · Água Fácil{% endblock %}
+{% block content %}
+<section class="home-intro">
+  <p class="eyebrow">ÁGUA FÁCIL</p>
+  <h1>Organize suas vendas e entregas.</h1>
+  <p class="lead">Cadastre produtos e clientes, registre pedidos e acompanhe o estoque em um só lugar.</p>
+  <a class="button button-primary home-primary-action" href="{{ url_for('main.novo_pedido') }}">+ Registrar novo pedido</a>
+</section>
+<section class="home-actions" aria-label="Acessos principais">
+  <a class="home-action-card" href="{{ url_for('main.listar_produtos') }}"><span class="home-action-number">01</span><div><h2>Produtos</h2><p>Cadastre, edite e consulte preços, estoque e necessidade de reposição.</p></div><span class="home-action-arrow" aria-hidden="true">→</span></a>
+  <a class="home-action-card" href="{{ url_for('main.listar_clientes') }}"><span class="home-action-number">02</span><div><h2>Clientes</h2><p>Gerencie nomes e telefones e localize rapidamente os cadastros.</p></div><span class="home-action-arrow" aria-hidden="true">→</span></a>
+  <a class="home-action-card" href="{{ url_for('main.listar_pedidos') }}"><span class="home-action-number">03</span><div><h2>Pedidos</h2><p>Consulte vendas, atualize status e acompanhe as entregas.</p></div><span class="home-action-arrow" aria-hidden="true">→</span></a>
+</section>
+{% endblock %}

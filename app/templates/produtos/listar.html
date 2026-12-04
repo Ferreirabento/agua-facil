@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}Produtos · Água Fácil{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <div><p class="eyebrow">CATÁLOGO E ESTOQUE</p><h1>Produtos</h1><p class="lead">Consulte preços, disponibilidade e necessidade de reposição.</p></div>
+  <a class="button button-primary" href="{{ url_for('main.novo_produto') }}">+ Novo produto</a>
+</section>
+{% if produtos %}
+  <section class="entity-grid" aria-label="Lista de produtos">
+    {% for produto in produtos %}
+      <article class="entity-card {% if not produto.ativo %}is-inactive{% endif %}">
+        <div class="entity-top"><div><h2>{{ produto.nome }}</h2><span class="status-pill {% if produto.ativo %}status-success{% else %}status-muted{% endif %}">{{ 'Ativo' if produto.ativo else 'Inativo' }}</span></div><strong class="price-large">{{ produto.preco_centavos|brl }}</strong></div>
+        <div class="stock-grid"><div><span>Disponível</span><strong>{{ produto.estoque }}</strong></div><div><span>Estoque mínimo</span><strong>{{ produto.estoque_minimo }}</strong></div></div>
+        {% if produto.estoque <= produto.estoque_minimo %}<p class="stock-notice notice-warning">Necessita reposição</p>{% else %}<p class="stock-notice notice-ok">Estoque suficiente</p>{% endif %}
+        {% if not produto.ativo %}<p class="muted-note">Produto inativo e indisponível para novos pedidos.</p>{% endif %}
+        <div class="card-actions">
+          <a class="button button-secondary" href="{{ url_for('main.editar_produto', produto_id=produto.id) }}">Editar</a>
+          {% if produto.ativo %}
+            <form method="post" action="{{ url_for('main.desativar_produto', produto_id=produto.id) }}" data-confirm="Tem certeza? Deseja desativar este produto? O histórico será preservado."><button class="button button-danger-ghost" type="submit">Desativar</button></form>
+          {% else %}<span class="muted-note">Cadastro preservado no histórico.</span>{% endif %}
+        </div>
+      </article>
+    {% endfor %}
+  </section>
+  {% if total_pages > 1 %}
+    <nav class="pagination" aria-label="Paginação de produtos">
+      {% if page > 1 %}<a class="button button-secondary" href="{{ url_for('main.listar_produtos', page=page-1) }}">Anterior</a>{% endif %}
+      <span>Página {{ page }} de {{ total_pages }} · {{ total }} produtos</span>
+      {% if page < total_pages %}<a class="button button-secondary" href="{{ url_for('main.listar_produtos', page=page+1) }}">Próxima</a>{% endif %}
+    </nav>
+  {% endif %}
+{% else %}
+  <section class="empty-state"><strong>Você ainda não cadastrou produtos.</strong><p>Comece adicionando os produtos comercializados e suas quantidades em estoque.</p><a class="button button-primary" href="{{ url_for('main.novo_produto') }}">Cadastrar primeiro produto</a></section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Novo pedido · Água Fácil{% endblock %}
+{% block content %}
+<section class="form-page form-page-wide">
+  <a class="back-link" href="{{ url_for('main.listar_pedidos') }}">← Voltar para pedidos</a>
+  <div class="form-heading"><p class="eyebrow">VENDAS</p><h1>Novo pedido</h1><p class="lead">Selecione o cliente, adicione os produtos e confira os valores antes de registrar.</p></div>
+  {% if errors %}<div class="inline-errors" role="alert">{% for error in errors %}<p>{{ error }}</p>{% endfor %}</div>{% endif %}
+  <form class="panel form-panel" method="post" action="{{ url_for('main.novo_pedido') }}" id="new-order-form">
+    <div class="field"><label for="cliente_id">Cliente</label>
+      <select id="cliente_id" name="cliente_id" required>
+        <option value="">Selecione um cliente ativo</option>
+        {% for cliente in clientes %}<option value="{{ cliente.id }}" {% if cliente_id == cliente.id|string %}selected{% endif %}>{{ cliente.nome }} · {{ cliente.telefone }}</option>{% endfor %}
+      </select>
+      {% if not clientes %}<small>Não há clientes ativos. <a href="{{ url_for('main.novo_cliente') }}">Cadastre um cliente</a> antes de criar o pedido.</small>{% endif %}
+    </div>
+
+    <div class="section-heading order-lines-heading"><div><h2>Produtos do pedido</h2><p class="muted-note">Adicione um ou mais produtos e informe a quantidade de cada um.</p></div><button class="button button-secondary" name="acao" value="adicionar_linha" type="submit" formnovalidate {% if not produtos %}disabled{% endif %}>+ Adicionar produto</button></div>
+    <div class="order-lines">
+      {% for line in line_values %}
+        <div class="order-line">
+          <div class="field line-product"><label for="produto-{{ loop.index }}">Produto</label>
+            <select id="produto-{{ loop.index }}" name="produto_id" required>
+              <option value="">Selecione um produto</option>
+              {% for produto in produtos %}<option value="{{ produto.id }}" {% if line.produto_id|string == produto.id|string %}selected{% endif %}>{{ produto.nome }} · {{ produto.estoque }} disponível</option>{% endfor %}
+            </select>
+          </div>
+          <div class="field line-quantity"><label for="quantidade-{{ loop.index }}">Quantidade</label><input id="quantidade-{{ loop.index }}" name="quantidade" type="number" min="1" step="1" required inputmode="numeric" value="{{ line.quantidade }}" placeholder="1"></div>
+          <div class="line-hint">O preço unitário, o subtotal e o total serão calculados na próxima etapa.</div>
+          <button class="remove-line" name="remover_linha" value="{{ loop.index0 }}" type="submit" formnovalidate aria-label="Remover linha {{ loop.index }}" title="Remover produto" {% if line_values|length == 1 %}disabled{% endif %}>Remover</button>
+        </div>
+      {% endfor %}
+    </div>
+    {% if not produtos %}<div class="empty-inline">Não há produtos ativos. <a href="{{ url_for('main.novo_produto') }}">Cadastre um produto</a> para começar.</div>{% endif %}
+    <p class="helper-note">Na próxima tela, o sistema apresentará os preços unitários, subtotais e o total calculados com os preços atuais, além de validar novamente o estoque.</p>
+    <div class="form-actions"><a class="button button-secondary" href="{{ url_for('main.listar_pedidos') }}">Cancelar</a><button class="button button-primary" type="submit" {% if not clientes or not produtos %}disabled{% endif %}>Conferir pedido</button></div>
+  </form>
+</section>
+{% endblock %}

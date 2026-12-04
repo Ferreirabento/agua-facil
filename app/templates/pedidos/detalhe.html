@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Pedido #{{ pedido.id }} · Água Fácil{% endblock %}
+{% block content %}
+<section class="form-page form-page-wide">
+  <a class="back-link" href="{{ url_for('main.listar_pedidos') }}">← Voltar para pedidos</a>
+  <div class="page-heading detail-heading"><div><p class="eyebrow">HISTÓRICO DO PEDIDO</p><h1>Pedido #{{ pedido.id }}</h1><p class="lead">Registrado em {{ pedido.data_pedido|data_br }}</p></div><span class="status-pill {% if pedido.status == 'Cancelado' %}status-muted{% elif pedido.status == 'Entregue' %}status-success{% else %}status-info{% endif %}">{{ pedido.status }}</span></div>
+  <section class="panel customer-summary"><span class="summary-label">CLIENTE NO MOMENTO DA VENDA</span><strong>{{ pedido.cliente_nome_snapshot }}</strong><span>{{ pedido.cliente_telefone_snapshot }}</span></section>
+  <section class="panel review-panel"><h2>Produtos registrados</h2><div class="review-items">
+    {% for item in itens %}<article class="review-item"><div class="review-item-main"><strong>{{ item.produto_nome_snapshot }}</strong><span>{{ item.quantidade }} × {{ item.preco_unitario_centavos|brl }}</span></div><strong class="review-subtotal">{{ item.subtotal_centavos|brl }}</strong></article>{% endfor %}
+  </div><div class="review-total"><span>Valor total</span><strong>{{ pedido.total_centavos|brl }}</strong></div></section>
+  {% if pedido.status == 'Cancelado' %}<p class="helper-note">Este pedido foi cancelado. Seu histórico foi preservado e as quantidades foram devolvidas ao estoque.</p>{% endif %}
+</section>
+{% endblock %}

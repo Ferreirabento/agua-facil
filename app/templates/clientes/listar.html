@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Clientes · Água Fácil{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <div><p class="eyebrow">CADASTRO E CONTATO</p><h1>Clientes</h1><p class="lead">Localize clientes pelo nome ou telefone e mantenha os contatos atualizados.</p></div>
+  <a class="button button-primary" href="{{ url_for('main.novo_cliente') }}">+ Novo cliente</a>
+</section>
+<form class="search-form" method="get" action="{{ url_for('main.listar_clientes') }}">
+  <label class="visually-hidden" for="busca-cliente">Buscar por nome ou telefone</label><input id="busca-cliente" name="q" type="search" value="{{ termo }}" placeholder="Buscar por nome ou telefone">
+  <button class="button button-secondary" type="submit">Buscar</button>
+  {% if termo %}<a class="button button-quiet" href="{{ url_for('main.listar_clientes') }}">Limpar</a>{% endif %}
+</form>
+{% if clientes %}
+  <section class="entity-grid" aria-label="Lista de clientes">
+    {% for cliente in clientes %}
+      <article class="entity-card {% if not cliente.ativo %}is-inactive{% endif %}">
+        <div class="entity-top"><div><h2>{{ cliente.nome }}</h2><span class="status-pill {% if cliente.ativo %}status-success{% else %}status-muted{% endif %}">{{ 'Ativo' if cliente.ativo else 'Inativo' }}</span></div></div>
+        <div class="contact-line"><span class="contact-label">Telefone</span><strong>{{ cliente.telefone }}</strong></div>
+        <div class="card-actions">
+          <a class="button button-secondary" href="{{ url_for('main.editar_cliente', cliente_id=cliente.id) }}">Editar</a>
+          {% if cliente.ativo %}
+            <form method="post" action="{{ url_for('main.desativar_cliente', cliente_id=cliente.id) }}" data-confirm="Tem certeza? Deseja desativar este cliente? Os pedidos anteriores serão preservados."><button class="button button-danger-ghost" type="submit">Desativar</button></form>
+          {% else %}<span class="muted-note">Cadastro preservado no histórico.</span>{% endif %}
+        </div>
+      </article>
+    {% endfor %}
+  </section>
+  {% if total_pages > 1 %}
+    <nav class="pagination" aria-label="Paginação de clientes">
+      {% if page > 1 %}<a class="button button-secondary" href="{{ url_for('main.listar_clientes', page=page-1, q=termo) }}">Anterior</a>{% endif %}
+      <span>Página {{ page }} de {{ total_pages }} · {{ total }} clientes</span>
+      {% if page < total_pages %}<a class="button button-secondary" href="{{ url_for('main.listar_clientes', page=page+1, q=termo) }}">Próxima</a>{% endif %}
+    </nav>
+  {% endif %}
+{% else %}
+  <section class="empty-state"><strong>{% if termo %}Nenhum cliente encontrado.{% else %}Você ainda não cadastrou clientes.{% endif %}</strong><p>{% if termo %}Tente outro nome ou telefone.{% else %}Cadastre os clientes para vinculá-los aos pedidos.{% endif %}</p>{% if not termo %}<a class="button button-primary" href="{{ url_for('main.novo_cliente') }}">Cadastrar primeiro cliente</a>{% endif %}</section>
+{% endif %}
+{% endblock %}

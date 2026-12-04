@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}Pedidos · Água Fácil{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <div><p class="eyebrow">VENDAS E ENTREGAS</p><h1>Pedidos</h1><p class="lead">Consulte as vendas e atualize o andamento diretamente nesta tela.</p></div>
+  <a class="button button-primary" href="{{ url_for('main.novo_pedido') }}">+ Novo pedido</a>
+</section>
+{% if pedidos %}
+  <section class="order-list" aria-label="Pedidos registrados">
+    {% for pedido in pedidos %}
+      <article class="panel order-card">
+        <div class="order-card-top">
+          <div><p class="eyebrow">PEDIDO #{{ pedido.id }}</p><h2>{{ pedido.cliente_nome_snapshot }}</h2><span class="muted-note">{{ pedido.data_pedido|data_br }}</span></div>
+          <div class="order-total"><span>Total</span><strong>{{ pedido.total_itens|brl }}</strong></div>
+        </div>
+        <div class="order-card-bottom">
+          <div><span class="status-pill {% if pedido.status == 'Cancelado' %}status-muted{% elif pedido.status == 'Entregue' %}status-success{% else %}status-info{% endif %}">{{ pedido.status }}</span><a class="text-link detail-link" href="{{ url_for('main.detalhar_pedido', pedido_id=pedido.id) }}">Ver detalhes</a></div>
+          {% if pedido.status != 'Cancelado' %}
+            <form class="status-form" method="post" action="{{ url_for('main.atualizar_status_pedido', pedido_id=pedido.id) }}" data-confirm="Tem certeza? Deseja alterar o status do pedido #{{ pedido.id }}? Se escolher Cancelado, as quantidades serão devolvidas ao estoque.">
+              <label class="visually-hidden" for="status-{{ pedido.id }}">Novo status do pedido {{ pedido.id }}</label>
+              <select id="status-{{ pedido.id }}" name="status" required>
+                <option value="" selected disabled>Atualizar status</option>
+                {% for status in STATUS_PEDIDO %}{% if status != pedido.status %}<option value="{{ status }}">{{ status }}</option>{% endif %}{% endfor %}
+              </select>
+              <button class="button button-secondary" type="submit">Salvar</button>
+            </form>
+          {% else %}<span class="muted-note">Pedido encerrado · estoque devolvido</span>{% endif %}
+        </div>
+      </article>
+    {% endfor %}
+  </section>
+  {% if total_pages > 1 %}
+    <nav class="pagination" aria-label="Paginação de pedidos">
+      {% if page > 1 %}<a class="button button-secondary" href="{{ url_for('main.listar_pedidos', page=page-1) }}">Anterior</a>{% endif %}
+      <span>Página {{ page }} de {{ total_pages }} · {{ total }} pedidos</span>
+      {% if page < total_pages %}<a class="button button-secondary" href="{{ url_for('main.listar_pedidos', page=page+1) }}">Próxima</a>{% endif %}
+    </nav>
+  {% endif %}
+{% else %}
+  <section class="empty-state"><strong>Nenhum pedido registrado.</strong><p>Os pedidos aparecerão aqui para consulta e acompanhamento.</p><a class="button button-primary" href="{{ url_for('main.novo_pedido') }}">Criar primeiro pedido</a></section>
+{% endif %}
+{% endblock %}

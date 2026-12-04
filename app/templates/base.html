@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123047">
+  <meta name="description" content="Água Fácil — gerenciamento simples de produtos, clientes, pedidos e estoque.">
+  <title>{% block title %}Água Fácil{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="{{ url_for('main.inicio') }}" aria-label="Água Fácil — início">
+        <span class="brand-mark" aria-hidden="true">AF</span>
+        <span><strong>Água Fácil</strong><small>Gestão de vendas</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="{{ url_for('main.inicio') }}" {% if request.endpoint == 'main.inicio' %}aria-current="page"{% endif %}>Início</a>
+        <a href="{{ url_for('main.listar_produtos') }}" {% if request.endpoint and request.endpoint.startswith('main.') and 'produto' in request.endpoint %}aria-current="page"{% endif %}>Produtos</a>
+        <a href="{{ url_for('main.listar_clientes') }}" {% if request.endpoint and 'cliente' in request.endpoint %}aria-current="page"{% endif %}>Clientes</a>
+        <a href="{{ url_for('main.listar_pedidos') }}" {% if request.endpoint and 'pedido' in request.endpoint %}aria-current="page"{% endif %}>Pedidos</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo" class="page-shell">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <section class="flash-stack" aria-label="Mensagens do sistema" aria-live="polite">
+          {% for category, message in messages %}
+            <div class="flash flash-{{ category }}" role="status">{{ message }}</div>
+          {% endfor %}
+        </section>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <span>Água Fácil</span>
+    <span>Controle simples para a rotina de vendas e entregas.</span>
+  </footer>
+</body>
+</html>
